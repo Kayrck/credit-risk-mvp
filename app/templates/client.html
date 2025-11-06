@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalhes do Cliente {{ client['cliente_id'] }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f9fafb;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            background: white;
+            max-width: 700px;
+            margin: auto;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #1e3a8a;
+            font-size: 22px;
+            margin-bottom: 10px;
+        }
+        .section {
+            margin-bottom: 20px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        td {
+            padding: 8px;
+            border-bottom: 1px solid #eee;
+        }
+        .highlight {
+            color: #b91c1c;
+            font-weight: bold;
+        }
+        .ai-explanation {
+            background: #f3f4f6;
+            border-left: 4px solid #3b82f6;
+            padding: 10px 15px;
+            border-radius: 6px;
+        }
+        a {
+            display: inline-block;
+            margin-top: 20px;
+            text-decoration: none;
+            color: #2563eb;
+            font-weight: bold;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>Cliente {{ client['cliente_id'] }}</h1>
+        <div class="section">
+            <h3>📊 Dados Gerais</h3>
+            <table>
+                <tr><td><strong>Idade:</strong></td><td>{{ client['idade'] }}</td></tr>
+                <tr><td><strong>Renda:</strong></td><td>R$ {{ "{:,.2f}".format(client['renda']) }}</td></tr>
+                <tr><td><strong>Saldo Médio:</strong></td><td>R$ {{ "{:,.2f}".format(client['saldo_medio']) }}</td></tr>
+                <tr><td><strong>Qtde Transações:</strong></td><td>{{ client['qtde_transacoes'] }}</td></tr>
+                <tr><td><strong>Pagamentos atrasados:</strong></td><td>{{ client['ultimos_pagamentos_atrasados'] }}</td></tr>
+                <tr><td><strong>Probabilidade de Inadimplência:</strong></td><td class="highlight">{{ "{:.1f}%".format(probabilidade * 100) }}</td></tr>
+            </table>
+        </div>
+            <div class="section">
+                <h3>🧠 Sintomas Técnicos</h3>
+
+                {% if contribuicoes and contribuicoes|length > 0 %}
+                <ul>
+                    {% for feature, score in contribuicoes.items() %}
+                    <li>{{ feature }} → {{ "%.3f"|format(score) }}</li>
+                    {% endfor %}
+                </ul>
+                {% else %}
+                <p><em>Nenhum sintoma técnico identificado para este cliente.</em></p>
+                {% endif %}
+            </div>
+
+
+
+        <div class="section">
+            <h3>💬 Explicação </h3>
+            {% if explicacao_ia %}
+            <div class="ai-explanation">
+                {{ explicacao_ia }}
+            </div>
+            {% else %}
+            <p><em>Sem explicação gerada pela IA no momento.</em></p>
+            {% endif %}
+        </div>
+
+        <a href="{{ url_for('index') }}">← Voltar para a carteira</a>
+    </div>
+</body>
+</html>

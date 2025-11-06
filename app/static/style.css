@@ -1,0 +1,149 @@
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: #f3f4f6;
+  margin: 0;
+  padding: 0;
+  color: #1f2937;
+}
+
+header {
+  text-align: center;
+  padding: 20px 0;
+  background: #1e3a8a;
+  color: white;
+  border-bottom: 4px solid #2563eb;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 28px;
+}
+
+header .filters {
+  margin-top: 10px;
+}
+
+header .filters a {
+  color: #e0e7ff;
+  text-decoration: none;
+  font-weight: 500;
+  margin: 0 5px;
+}
+
+header .filters a:hover {
+  text-decoration: underline;
+}
+
+/* Dashboard Cards */
+.dashboard {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin: 25px auto;
+  max-width: 900px;
+}
+
+.card {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  padding: 15px 20px;
+  width: 200px;
+  text-align: center;
+}
+
+.card h3 {
+  font-size: 14px;
+  color: #6b7280;
+}
+
+.card .value {
+  font-size: 24px;
+  color: #1e3a8a;
+  margin: 10px 0;
+  font-weight: bold;
+}
+
+.card small {
+  color: #9ca3af;
+}
+
+/* Chart */
+.chart-section {
+  background: white;
+  margin: 20px auto;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  max-width: 900px;
+}
+
+.chart-section h2 {
+  text-align: center;
+  color: #1e3a8a;
+  margin-bottom: 15px;
+}
+
+/* Table */
+.table-section {
+  background: white;
+  margin: 20px auto 40px;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  max-width: 900px;
+}
+
+.table-section h2 {
+  text-align: center;
+  color: #1e3a8a;
+  margin-bottom: 15px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  padding: 10px;
+  border-bottom: 1px solid #e5e7eb;
+  text-align: center;
+}
+
+tr:hover {
+  background: #f9fafb;
+}
+
+th {
+  background: #f3f4f6;
+  color: #374151;
+}
+
+.btn {
+  background: #2563eb;
+  color: white;
+  padding: 4px 8px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: 13px;
+}
+
+.btn:hover {
+  background: #1e40af;
+}
+
+/* Risk colors */
+.risk-high {
+  color: #b91c1c;
+  font-weight: bold;
+}
+
+.risk-medium {
+  color: #d97706;
+}
+
+.risk-low {
+  color: #059669;
+}

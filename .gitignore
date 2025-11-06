@@ -1,0 +1,19 @@
+# Ambiente virtual
+venv/
+.env
+
+# Cache e arquivos temporários
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.db
+*.sqlite3
+
+# Jupyter e logs
+.ipynb_checkpoints/
+*.log
+
+# Sistema
+.DS_Store
+Thumbs.db

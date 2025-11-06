@@ -1,0 +1,41 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <title>Carteira - MVP</title>
+  <link rel="stylesheet" href="/static/style.css"/>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <h1>Carteira de Clientes - MVP</h1>
+  <div>
+    <a href="/">Todos</a> |
+    <a href="/?risk=high">Só risco alto</a>
+  </div>
+
+  <canvas id="chart" width="600" height="200"></canvas>
+
+  <table id="clientes-table">
+    <thead>
+      <tr>
+        <th>ID</th><th>idade</th><th>renda</th><th>saldo</th><th>ult_atrasos</th><th>probabilidade</th><th>detalhe</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for c in clientes %}
+      <tr>
+        <td>{{ c.cliente_id }}</td>
+        <td>{{ c.idade }}</td>
+        <td>{{ c.renda }}</td>
+        <td>{{ c.saldo_medio }}</td>
+        <td>{{ c.ultimos_pagamentos_atrasados }}</td>
+        <td>{{ '%.2f'|format(c.probabilidade) if c.get('probabilidade') else '-' }}</td>
+        <td><a href="/client/{{ c.cliente_id }}">Ver</a></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
